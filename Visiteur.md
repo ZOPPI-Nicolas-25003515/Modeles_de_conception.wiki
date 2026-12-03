@@ -21,7 +21,7 @@ Le patron de conception <u>**visiteur**</u> permet donc de n'avoir des méthodes
 
 ## Double répartition (Double dispatch)
 
-Pour gérer ce problème, <u>**visiteur**</u> utilise la technique de **Double Répartition**. Cette méthode consiste à ajouter une méthode a toute les classes qui appellerai leurs méthodes dans le visiteur 
+Pour gérer ce problème, <u>**visiteur**</u> utilise la technique de **Double Répartition**. Cette méthode consiste à ajouter une méthode a toute les classes qui appellera leurs méthodes dans le visiteur 
 
 ![Diagramme de classe pour présenter **Visiteur](https://github.com/ZOPPI-Nicolas-25003515/Modeles_de_conception/blob/main/Diagram.png)
 
