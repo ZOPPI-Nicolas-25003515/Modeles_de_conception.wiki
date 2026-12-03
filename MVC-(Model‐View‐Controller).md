@@ -18,7 +18,7 @@ Créé en 1979 par **Trygve Reenskaug** au Xerox Palo Alto Research Center, pour
 
 
 ## _Eléments du patron et leur rôle:_
-![schema elements](schema3.png "Schéma des éléments")
+![schema elements](https://github.com/ZOPPI-Nicolas-25003515/Modeles_de_conception/blob/main/schema1.jpg?raw=true "Schéma des éléments")
 
 ### Le Modèle :
 
@@ -125,13 +125,13 @@ public function action_all() {
 
 ## _Interactions entre les éléments:_
 
-![schema liens](schema2.png "Schéma des interactions")
+![schema liens](https://github.com/ZOPPI-Nicolas-25003515/Modeles_de_conception/blob/main/schema2.jpg?raw=true "Schéma des interactions")
 
 Un cycle d'interaction suit donc ce mouvement : l'utilisateur agit sur l'interface, le contrôleur reçoit l'action (avec une éventuelle validation) et met à jour le modèle, puis la vue montre les données du modèle dans le format attendu. 
 
 Comme le MVC exprime un principe adaptable plutôt qu'une règle figée, cet enchaînement peut varier d'une implémentation à l'autre et les conceptions particulières peuvent différer considérablement de la forme que l'on vient d'observer.
 
-![schema routeur](schema4.png "Schéma requête avec routeur")
+![schema routeur](https://github.com/ZOPPI-Nicolas-25003515/Modeles_de_conception/blob/main/schema4.jpg?raw=true "Schéma requête avec routeur")
 
 _Cet exemple de code illustre ce déroulement d'une requête web, avec un point d'entrée (le routeur) qui oriente la demande vers le bon contrôleur, lequel coordonne le modèle et la vue._
 
