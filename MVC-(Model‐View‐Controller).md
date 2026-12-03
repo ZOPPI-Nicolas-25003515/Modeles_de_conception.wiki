@@ -12,15 +12,15 @@ Celles-ci sont :
 - le **_contrôleur_**, qui gère le lien entre les deux précédentes
 
 
-## **_Un peu d'histoire :_**
+## **_Histoire_**
 
 Créé en 1979 par **Trygve Reenskaug** au Xerox Palo Alto Research Center, pour Smalltalk-79 (_voir langage small talk_) afin de structurer des interfaces gérant de grands jeux de données, le patron MVC a introduit la séparation des responsabilités logicielles entre le modèle (données), la vue (affichage) et le contrôleur (gestion des entrées). D'abord pensé avec 4 parties (model, view, thing, editor), il est formalisé en MVC dans Smalltalk-80 puis réinterprété en 1988 par deux anciens employés de PARC, notamment au niveau de la vue et du contrôleur. Il en découle plusieurs variantes comme **HMVC, MVP ou MVVM**, avant de s'imposer réellement sur le web à partir de 1996 avec WebObjects, avant d'être popularisé par des frameworks comme Spring (Java), Ruby on Rails et Django (il existe de nombreux frameworks, pour plusieurs langages assez différents). Il est de nouveau formalisé, par Martin Fowler en 2003.
 
 
-## _Eléments du patron et leur rôle:_
+## _Eléments du patron et leur rôle_
 ![schema elements](https://github.com/ZOPPI-Nicolas-25003515/Modeles_de_conception/blob/main/schema1.jpg?raw=true "Schéma des éléments")
 
-### Le Modèle :
+### Modèle
 
 Le modèle est **l'élément central** des données de l'application : il stocke les informations (comme des utilisateurs ou des articles) et applique les règles de fonctionnement (on prend comme exemple qu'un stock ne peut pas être négatif). 
 
@@ -37,7 +37,7 @@ $m = Model::getModel();
 $res = $m->getData(); // ou tout autre méthode de Model
 ```
 
-### La Vue :
+### Vue
 
 La vue constitue la **couche de présentation** chargée de restituer visuellement les données issues du modèle et de capturer les actions de l'utilisateur (clics, saisies, sélections) pour les transmettre au contrôleur, sans intégrer de logique métier. 
 
@@ -69,7 +69,7 @@ _Le code ci-dessous montre une vue orientée affichage : elle reçoit les donné
 
 
 
-### Le Contrôleur : 
+### Contrôleur
 
 Le contrôleur se comporte comme **le régulateur** entre la vue et le modèle : il intercepte les entrées ou requêtes de l'utilisateur, les interprète et les convertit en commandes appropriées pour faire évoluer l'état de l'application ou l'affichage. 
 
@@ -123,15 +123,15 @@ public function action_all() {
 
 
 
-## _Interactions entre les éléments:_
+## _Interactions entre les éléments_
 
-![schema liens](https://github.com/ZOPPI-Nicolas-25003515/Modeles_de_conception/blob/main/schema2.jpg?raw=true "Schéma des interactions")
+![schema liens](https://github.com/ZOPPI-Nicolas-25003515/Modeles_de_conception/blob/main/schema2.png?raw=true "Schéma des interactions")
 
 Un cycle d'interaction suit donc ce mouvement : l'utilisateur agit sur l'interface, le contrôleur reçoit l'action (avec une éventuelle validation) et met à jour le modèle, puis la vue montre les données du modèle dans le format attendu. 
 
 Comme le MVC exprime un principe adaptable plutôt qu'une règle figée, cet enchaînement peut varier d'une implémentation à l'autre et les conceptions particulières peuvent différer considérablement de la forme que l'on vient d'observer.
 
-![schema routeur](https://github.com/ZOPPI-Nicolas-25003515/Modeles_de_conception/blob/main/schema4.jpg?raw=true "Schéma requête avec routeur")
+![schema routeur](https://github.com/ZOPPI-Nicolas-25003515/Modeles_de_conception/blob/main/schema4.png?raw=true "Schéma requête avec routeur")
 
 _Cet exemple de code illustre ce déroulement d'une requête web, avec un point d'entrée (le routeur) qui oriente la demande vers le bon contrôleur, lequel coordonne le modèle et la vue._
 
@@ -167,7 +167,7 @@ if (is_readable($nom_fichier)) {
 
 
 
-# Sources : 
+# Sources 
 
 **_L'intégralité des informations ci-dessus sont tirées des sources mentionées ici :_**
 
