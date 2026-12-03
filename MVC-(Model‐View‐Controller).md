@@ -12,7 +12,7 @@ Celles-ci sont :
 - le **_contrôleur_**, qui gère le lien entre les deux précédentes
 
 
-# **_Histoire :_**
+## **_Un peu d'histoire :_**
 
 Créé en 1979 par **Trygve Reenskaug** au Xerox Palo Alto Research Center, pour Smalltalk-79 (_voir langage small talk_) afin de structurer des interfaces gérant de grands jeux de données, le patron MVC a introduit la séparation des responsabilités logicielles entre le modèle (données), la vue (affichage) et le contrôleur (gestion des entrées). D'abord pensé avec 4 parties (model, view, thing, editor), il est formalisé en MVC dans Smalltalk-80 puis réinterprété en 1988 par deux anciens employés de PARC, notamment au niveau de la vue et du contrôleur. Il en découle plusieurs variantes comme **HMVC, MVP ou MVVM**, avant de s'imposer réellement sur le web à partir de 1996 avec WebObjects, avant d'être popularisé par des frameworks comme Spring (Java), Ruby on Rails et Django (il existe de nombreux frameworks, pour plusieurs langages assez différents). Il est de nouveau formalisé, par Martin Fowler en 2003.
 
