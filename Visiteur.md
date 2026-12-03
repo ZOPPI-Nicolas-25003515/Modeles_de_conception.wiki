@@ -17,3 +17,20 @@ Le patron de conception <u>**visiteur**</u> est utilisé par les informaticiens 
 
 # Solutions que nous apporte **Visiteur**
 
+Le patron de conception <u>**visiteur**</u> permet donc de n'avoir des méthodes communes avec différentes attributs en une seule et même classe mais ne simplifie pas la façon de les trouver.
+
+## Double répartition (Double dispatch)
+
+Pour gérer ce problème, <u>**visiteur**</u> utilise la technique de **Double Répartition**. Cette méthode consiste à ajouter une méthode a toute les classes qui appellerai leurs méthodes dans le visiteur 
+
+![Diagramme de classe pour présenter **Visiteur](https://github.com/ZOPPI-Nicolas-25003515/Modeles_de_conception/blob/main/Diagram.png)
+
+L’interface *Element* contient le "accept()" des classes ayant l’opération qui donc, implémentent et doivent donc de même implémenter la méthode "accept()", résultant à appeler "visit()" de Visitor en se mettant soi-même en paramètre directement.
+
+Les **ConcreteElement** qui vont implémenter *Element* et donc vont appeler "visit()" dans la méthode "accept()".
+
+L’interface *Visitor* : contient la totalité des méthodes "visit()", une donc pour chaque classe implémentant *Element*.
+
+Le (ou les) **ConcreteVisitor(s)** qui implémentent l’interface *Visitor*. Se qui implique que chaque **ConcreteVisitor** devant implémenter toutes les méthodes que *Visitor* a, donc des versions différentes d’une même méthode pour chaque.
+
+Et enfin Client, qui lui va utiliser ce patron (donc en instanciant ces classes), **Main** joue souvent ce rôle dans des petits projets.
