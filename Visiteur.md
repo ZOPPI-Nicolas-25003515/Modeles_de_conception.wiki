@@ -1,1 +1,3 @@
-# Visiteur
+# Histoire
+
+Le patron de conception **visiteur** fut pour la première fois appeler pour la première fois dans un livre co-écrit en 1994 par quatre informaticien. [*Erich GAMMA*](https://en.wikipedia.org/wiki/Erich_Gamma) qui est connu pour être un des initiateurs des tests units java, JUnit et de l’environnement de développement intégré, Eclipse. [*Richard HELM*](https://en.wikipedia.org/wiki/Richard_Helm) reconnu pour ses connaissances en développement orienté objet. [*Ralph E. JOHNSON*](https://en.wikipedia.org/wiki/John_Vlissides) qui fut professeur à l'*Université de l'Illinois à Urbana-Champaign*. Et [*John VLISSIDES*](https://en.wikipedia.org/wiki/John_Vlissides) qui fut maître de nombreuses conférences et de nombreux livres et magazines avant de mourir à l'âge de 44 ans en 2005. 
