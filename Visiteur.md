@@ -118,3 +118,10 @@ Il est donc utile pour :
 
 * À chaque création ou suppression d’une classe concernée par le <u>**visiteur**</u> il faudra modifier tous les <u>**visiteurs**</u> correspondant.
 * Il y aura des problèmes d’accès aux attributs ou méthodes privées si ces derniers sont nécessaires d’être utilisés.
+
+# Sources 
+
+**_L'intégralité des informations ci-dessus sont tirées des sources mentionées ici :_**
+
+- https://refactoring.guru/fr/design-patterns/visitor
+- https://perso.liris.cnrs.fr/laetitia.matignon/index/ISI32018/cours2PatternToPrint.pdf
