@@ -90,3 +90,22 @@ public class ConcreteVisitor {
 
 Et enfin Client, qui lui va utiliser ce patron (donc en instanciant ces classes), **Main** joue souvent ce rôle dans des petits projets.
 
+# Pour résumer
+
+Le client va donc instancier un *Visitor* et va l’utiliser dans "accept()" qui a comme paramètre le *Visitor* instancié et consiste à appeler la méthode du *Visitor* correspondante selon l'*Element*, le bon **ConcreteVisitor** sera trouvé automatiquement et utilisé grâce au polymorphisme, nous pouvons aussi noter la possible option de faire des types de renvoi génériques dans les méthodes de l’interface *Visitor* pour pouvoir permettre aux méthodes qui seront implémentées de pouvoir renvoyer des types différents.
+
+Il est donc utile pour :
+* Pouvoir traiter plusieurs objets de classes différentes pour une même opération.
+* Permettre une meilleure spécialisation des classes dans un même type d’opération.
+* Une certaine opération dans certaines classes mais est moins pertinentes dans d’autres et nécessite d’être modifiée.
+
+## Avantages
+
+* Une nouvelle méthode peut être créée fonctionnant sur grand nombre de classes sans les modifier directement.
+* On pourra avoir une version différente de l’opération dans la même classe, ce qui est aussi pratique pour la lecture du code.
+* Le visiteur est capable de manier un grand nombre de types d’objet différents.
+
+## Inconvénients
+
+* A chaque création ou suppression d’une classe concernée par le visiteur il faudra modifier tout *Visiteur* correspondant.
+* Il y aura des problèmes d’accès aux attributs ou méthodes privées si ces derniers sont nécessaires d’être utilisées.
