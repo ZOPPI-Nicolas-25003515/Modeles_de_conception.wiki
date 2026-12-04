@@ -1,11 +1,11 @@
 # **Définition**
 
-le visiteur est un patron de conception de type comportemental qui parcourt des structures (ici des ensembles d'objets) ayant à la base la ou les mêmes opérations mais avec des comportements différents pour chaque classe. Il regroupe ces comportements dans une seule classe pour faciliter leur utilisation, lecture et permettre de ne pas avoir à modifier les classes d'origine.
+Le *visiteur* est un patron de conception de type comportemental qui parcourt des structures (ici des ensembles d'objets) ayant à la base la ou les mêmes opérations mais avec des comportements différents pour chaque classe. Il regroupe ces comportements dans une seule classe pour faciliter leur utilisation, lecture et permettre de ne pas avoir à modifier les classes d'origine.
 
 # Histoire
 
-Le patron de conception <u>**visiteur**</u> fut appelé pour la première fois dans un livre du nom de [***Design Patterns: Elements of Reusable Object-Oriented Software***](https://en.wikipedia.org/wiki/Design_Patterns) et coécrit en 1994 par quatre informaticiens. [*Erich GAMMA*](https://en.wikipedia.org/wiki/Erich_Gamma) qui est connu pour être un des initiateurs des tests units java, JUnit et de l’environnement de développement intégré, Eclipse. [*Richard HELM*](https://en.wikipedia.org/wiki/Richard_Helm) reconnu pour ses connaissances en développement orienté objet. [*Ralph E. JOHNSON*](https://en.wikipedia.org/wiki/Ralph_Johnson_(computer_scientist)) qui fut professeur à l'*Université de l'Illinois à Urbana-Champaign*. Et [*John VLISSIDES*](https://en.wikipedia.org/wiki/John_Vlissides) qui fut maître de nombreuses conférences et a écrit de nombreux livres et magazines sur la programmation orienté objet avant de mourir à l'âge de 44 ans en 2005.  
-Ce livre est divisé en deux parties, la première est une exposition d’expérience vécue et de conseil donnés par les auteurs suivant leurs expériences personnelles, la deuxième, elle, nous donne 23 patrons de conceptions, dont celui qui nous intéresse ici <u>**Visiteur**</u>, qui contiennent tous la problématique avant leur utilisation, comment ils fonctionnent, les solutions qu'ils vont régler et ce qu'ils apportent dans un projet.
+Le patron de conception <u>**visiteur**</u> fut appelé pour la première fois dans un livre du nom de [***Design Patterns: Elements of Reusable Object-Oriented Software***](https://en.wikipedia.org/wiki/Design_Patterns) et coécrit en 1994 par quatre informaticiens. [*Erich GAMMA*](https://en.wikipedia.org/wiki/Erich_Gamma) qui est connu pour être un des initiateurs des tests unitaires Java, JUnit et de l’environnement de développement intégré, Eclipse. [*Richard HELM*](https://en.wikipedia.org/wiki/Richard_Helm) reconnu pour ses connaissances en développement orienté objet. [*Ralph E. JOHNSON*](https://en.wikipedia.org/wiki/Ralph_Johnson_(computer_scientist)) qui fut professeur à l'*Université de l'Illinois à Urbana-Champaign*. Et [*John VLISSIDES*](https://en.wikipedia.org/wiki/John_Vlissides) qui fut maître de nombreuses conférences et a écrit de nombreux livres et magazines sur la programmation orientée objet avant de mourir à l'âge de 44 ans en 2005.  
+Ce livre est divisé en deux parties, la première est une exposition d’expérience vécues et de conseils par les auteurs suivant leurs expériences personnelles, la deuxième, elle, nous donne 23 patrons de conception, dont celui qui nous intéresse ici <u>**Visiteur**</u>, qui contiennent tous la problématique avant leur utilisation, comment ils fonctionnent, les solutions qu'ils vont régler et ce qu'ils apportent dans un projet.
 
 # Raisons nous amenant à utiliser **Visiteur**
 
@@ -17,11 +17,11 @@ Le patron de conception <u>**visiteur**</u> est utilisé par les informaticiens 
 
 # Solutions que nous apporte **Visiteur**
 
-Le patron de conception <u>**visiteur**</u> permet donc de n'avoir des méthodes communes avec différentes attributs en une seule et même classe mais ne simplifie pas la façon de les trouver.
+Le patron de conception <u>**visiteur**</u> permet donc de n'avoir des méthodes communes avec différents attributs en une seule et même classe mais ne simplifie pas la façon de les trouver.
 
 ## Double répartition (Double dispatch)
 
-Pour gérer ce problème, <u>**visiteur**</u> utilise la technique de **Double Répartition**. Cette méthode consiste à ajouter une méthode a toute les classes qui appellera leurs méthodes dans le visiteur 
+Pour gérer ce problème, <u>**visiteur**</u> utilise la technique de **Double Répartition**. Cette méthode consiste à ajouter une méthode a toutes les classes qui appellera leurs méthodes dans le visiteur 
 
 ![Diagramme de classe pour présenter **Visiteur](https://github.com/ZOPPI-Nicolas-25003515/Modeles_de_conception/blob/main/Diagram.png)
 
@@ -29,8 +29,8 @@ L’interface *Element* contient le "accept()" des classes ayant l’opération 
 
 ```java
 
-public interface Element<R> {
-   R accept(Visitor v);
+public interface Element {
+   void accept(Visitor v);
 }
 
 ```
@@ -64,17 +64,17 @@ L’interface *Visitor* : contient la totalité des méthodes "visit()", une don
 ```java
 
 public interface Visitor<R> {
-   public R visit(City C);
-   public R visit(Industry I)
+   public R visitCity(City C);
+   public R visitIndustry(Industry I);
 }
 
 ```
 
-Le (ou les) **ConcreteVisitor(s)** qui implémentent l’interface *Visitor*. Se qui implique que chaque **ConcreteVisitor** devant implémenter toutes les méthodes que *Visitor* a, donc des versions différentes d’une même méthode pour chaque.
+Le (ou les) **ConcreteVisitor(s)** qui implémentent l’interface *Visitor*. Ce qui implique que chaque **ConcreteVisitor** devant implémenter toutes les méthodes que *Visitor* a, donc des versions différentes d’une même méthode pour chaque.
 
 ```java
 
-public class ConcreteVisitor {
+public class ConcreteVisitor implements Visitor {
 
    public void visitCity(City c) {
    // ...
@@ -90,6 +90,14 @@ public class ConcreteVisitor {
 
 Et enfin Client, qui lui va utiliser ce patron (donc en instanciant ces classes), **Main** joue souvent ce rôle dans des petits projets.
 
+```java
+
+for (Element e : graph) {
+    e.accept(exportVisitor);
+}
+
+```
+
 
 # Pour résumer
 
@@ -98,15 +106,15 @@ Le client va donc instancier un *Visitor* et va l’utiliser dans "accept()" qui
 Il est donc utile pour :
 * Pouvoir traiter plusieurs objets de classes différentes pour une même opération.
 * Permettre une meilleure spécialisation des classes dans un même type d’opération.
-* Une certaine opération dans certaines classes mais est moins pertinentes dans d’autres et nécessite d’être modifiée.
+* Appliquer une opération dans certaines classes mais est moins pertinentes dans d’autres et nécessite d’être modifiée.
 
 ## Avantages
 
-* Une nouvelle méthode peut être créée fonctionnant sur grand nombre de classes sans les modifier directement.
+* Une nouvelle méthode peut être créée fonctionnant sur un grand nombre de classes sans les modifier directement.
 * On pourra avoir une version différente de l’opération dans la même classe, ce qui est aussi pratique pour la lecture du code.
 * Le visiteur est capable de manier un grand nombre de types d’objet différents.
 
 ## Inconvénients
 
-* A chaque création ou suppression d’une classe concernée par le visiteur il faudra modifier tout *Visiteur* correspondant.
-* Il y aura des problèmes d’accès aux attributs ou méthodes privées si ces derniers sont nécessaires d’être utilisées.
+* À chaque création ou suppression d’une classe concernée par le visiteur il faudra modifier tous les *visiteurs* correspondant.
+* Il y aura des problèmes d’accès aux attributs ou méthodes privées si ces derniers sont nécessaires d’être utilisés.
