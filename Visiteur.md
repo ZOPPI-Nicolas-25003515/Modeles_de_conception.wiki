@@ -27,10 +27,66 @@ Pour gérer ce problème, <u>**visiteur**</u> utilise la technique de **Double R
 
 L’interface *Element* contient le "accept()" des classes ayant l’opération qui donc, implémentent et doivent donc de même implémenter la méthode "accept()", résultant à appeler "visit()" de Visitor en se mettant soi-même en paramètre directement.
 
+```java
+
+public interface Element<R> {
+   R accept(Visitor v);
+}
+
+```
+
 Les **ConcreteElement** qui vont implémenter *Element* et donc vont appeler "visit()" dans la méthode "accept()".
+
+```java
+
+//Exemple de ConcreteElements
+
+public class City {
+    // ...
+    public void accept(Visitor v) {
+        v.visit(this);
+    }
+    // ...
+}
+
+public class Industry {
+    // ...
+    public void accept(Visitor v) {
+        v.visit(this);
+    }
+    // ...
+}
+
+```
 
 L’interface *Visitor* : contient la totalité des méthodes "visit()", une donc pour chaque classe implémentant *Element*.
 
+```java
+
+public interface Visitor<R> {
+   public R visit(City C);
+   public R visit(Industry I)
+}
+
+```
+
 Le (ou les) **ConcreteVisitor(s)** qui implémentent l’interface *Visitor*. Se qui implique que chaque **ConcreteVisitor** devant implémenter toutes les méthodes que *Visitor* a, donc des versions différentes d’une même méthode pour chaque.
 
+```java
+
+public class ConcreteVisitor {
+
+   public void visitCity(City c) {
+   // ...
+   }
+
+   public void visitIndustry(Industry I) {
+   // ...
+   }
+
+}
+
+```
+
 Et enfin Client, qui lui va utiliser ce patron (donc en instanciant ces classes), **Main** joue souvent ce rôle dans des petits projets.
+
