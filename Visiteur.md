@@ -1,6 +1,6 @@
 # **Définition**
 
-Le *visiteur* est un patron de conception de type comportemental qui parcourt des structures (ici des ensembles d'objets) ayant à la base la ou les mêmes opérations mais avec des comportements différents pour chaque classe. Il regroupe ces comportements dans une seule classe pour faciliter leur utilisation, lecture et permettre de ne pas avoir à modifier les classes d'origine.
+Le <u>**visiteur**</u> est un patron de conception de type comportemental qui parcourt des structures (ici des ensembles d'objets) ayant à la base la ou les mêmes opérations mais avec des comportements différents pour chaque classe. Il regroupe ces comportements dans une seule classe pour faciliter leur utilisation, lecture et permettre de ne pas avoir à modifier les classes d'origine.
 
 # Histoire
 
@@ -15,7 +15,7 @@ Le patron de conception <u>**visiteur**</u> est utilisé par les informaticiens 
 * La recherche de la bonne classe sans utiliser de parcours qui peut être très long et coûteux en place et très peu intuitif, par exemple un parcours d'une liste d'objets d'une classe et vérifier à quelle classe ils appartiennent (remplis d'une série de "if" avec des "instanceof")
 * La création de méthodes intrusives dans certaines classes où elle n'est pas intuitive à l'intérieur, par exemple, vouloir exporter en XML dans une classe Rectangle ayant seulement des méthodes pour calculer l'aire, le périmètre...
 
-# Solutions que nous apporte **Visiteur**
+# Solutions que nous apporte le **Visiteur**
 
 Le patron de conception <u>**visiteur**</u> permet donc de n'avoir des méthodes communes avec différents attributs en une seule et même classe mais ne simplifie pas la façon de les trouver.
 
@@ -112,9 +112,9 @@ Il est donc utile pour :
 
 * Une nouvelle méthode peut être créée fonctionnant sur un grand nombre de classes sans les modifier directement.
 * On pourra avoir une version différente de l’opération dans la même classe, ce qui est aussi pratique pour la lecture du code.
-* Le visiteur est capable de manier un grand nombre de types d’objet différents.
+* Le <u>**visiteur**</u> est capable de manier un grand nombre de types d’objet différents.
 
 ## Inconvénients
 
-* À chaque création ou suppression d’une classe concernée par le visiteur il faudra modifier tous les *visiteurs* correspondant.
+* À chaque création ou suppression d’une classe concernée par le <u>**visiteur**</u> il faudra modifier tous les <u>**visiteurs**</u> correspondant.
 * Il y aura des problèmes d’accès aux attributs ou méthodes privées si ces derniers sont nécessaires d’être utilisés.
