@@ -90,6 +90,7 @@ public class ConcreteVisitor {
 
 Et enfin Client, qui lui va utiliser ce patron (donc en instanciant ces classes), **Main** joue souvent ce rôle dans des petits projets.
 
+
 # Pour résumer
 
 Le client va donc instancier un *Visitor* et va l’utiliser dans "accept()" qui a comme paramètre le *Visitor* instancié et consiste à appeler la méthode du *Visitor* correspondante selon l'*Element*, le bon **ConcreteVisitor** sera trouvé automatiquement et utilisé grâce au polymorphisme, nous pouvons aussi noter la possible option de faire des types de renvoi génériques dans les méthodes de l’interface *Visitor* pour pouvoir permettre aux méthodes qui seront implémentées de pouvoir renvoyer des types différents.
