@@ -18,7 +18,7 @@ Créé en 1979 par **Trygve Reenskaug** au Xerox Palo Alto Research Center, pour
 
 
 # _Eléments du patron et leur rôle_
-![schema elements](https://github.com/ZOPPI-Nicolas-25003515/Modeles_de_conception/blob/main/schema1.jpg?raw=true "Schéma des éléments")
+![schema elements](https://github.com/ZOPPI-Nicolas-25003515/Modeles_de_conception/blob/main/schema3.jpg?raw=true "Schéma des éléments")
 
 ## Modèle
 
